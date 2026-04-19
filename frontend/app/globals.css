@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0a0a;
+  --paper: #f5f1e8;
+  --electric: #2d5eff;
+  --acid: #b8ff3a;
+  --lavender: #c9b8ff;
+  --hot: #ff4d6d;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body { cursor: auto; }
+  .no-touch-cursor { display: none; }
+}
+
+::selection {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+/* Global grid paper backdrop — subtle */
+.paper-grid {
+  background-image:
+    linear-gradient(rgba(10,10,10,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,10,10,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.brut-border {
+  border: 3px solid var(--ink);
+}
+
+.brut-shadow { box-shadow: 8px 8px 0 0 var(--ink); }
+.brut-shadow-sm { box-shadow: 4px 4px 0 0 var(--ink); }
+.brut-shadow-lg { box-shadow: 12px 12px 0 0 var(--ink); }
+
+.mono { font-family: var(--font-mono), ui-monospace, monospace; }
+
+/* Shimmer for loading module bodies */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgba(10,10,10,0.06) 0%, rgba(10,10,10,0.16) 50%, rgba(10,10,10,0.06) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Scrollbar — flat/brutalist */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink); border: 3px solid var(--paper); }

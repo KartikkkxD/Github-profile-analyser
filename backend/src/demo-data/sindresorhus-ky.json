@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "text": "Ky is a tiny, elegant HTTP client based on the native Fetch API. It provides a cleaner interface, automatic retries, timeout routing, JSON parsing, and robust error handling while staying lightweight."
+  },
+  "architecture": {
+    "text": "Ky is architected as an elegant class-based wrapper around the native Fetch API, utilizing a fluent pattern. It is split into core utilities, an options merger, and the primary dispatcher. The main components are strongly typed.",
+    "layers": [
+      {
+        "name": "Core Client",
+        "role": "The main `Ky` class that intercepts and normalizes request options.",
+        "files": ["source/core/Ky.ts"]
+      },
+      {
+        "name": "Error Handling",
+        "role": "Custom error classes capturing HTTP status and network timeouts.",
+        "files": ["source/errors/HTTPError.ts", "source/errors/TimeoutError.ts"]
+      },
+      {
+        "name": "TypeScript Declarations",
+        "role": "Robust typing for request overrides.",
+        "files": ["source/types/options.ts"]
+      }
+    ]
+  },
+  "techStack": {
+    "items": [
+      { "name": "TypeScript", "category": "language", "confidence": 1 },
+      { "name": "Fetch API", "category": "infra", "confidence": 1 },
+      { "name": "Ava", "category": "test", "confidence": 0.9 }
+    ]
+  },
+  "skillLevel": {
+    "level": "senior",
+    "reasoning": "The codebase is incredibly clean, modular, and utilizes advanced TypeScript idioms perfectly tailored for browser/Node.js universal compatibility.",
+    "signals": [
+      "Excellent use of Symbol for private class members.",
+      "Comprehensive generic types for response parsing.",
+      "Immutable configuration patterns."
+    ]
+  },
+  "quality": {
+    "score": 93,
+    "strengths": [
+      "Extremely lightweight with 0 external dependencies.",
+      "Robust retry mechanics baked-in.",
+      "Beautiful API surface."
+    ],
+    "concerns": [
+      "Relies heavily on modern environments (Fetch/AbortController) which may need polyfills in older runtimes."
+    ]
+  },
+  "improvements": {
+    "items": [
+      {
+        "title": "Add WebSockets Support",
+        "detail": "Since Ky wraps Fetch excellently, a similar fluent wrapper for WebSockets could complete the network layer.",
+        "priority": "low"
+      },
+      {
+        "title": "GraphQL Helper",
+        "detail": "A tiny `.gql()` extension could automatically wrap queries and handle graphql-specific errors.",
+        "priority": "medium"
+      }
+    ]
+  }
+}
